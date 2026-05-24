@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Outcome Builder AI — Technology Solutions Built Around Your Outcomes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0C2340;
+  --cyan:#29ABE2;
+  --cyan-light:#5BC4F0;
+  --cyan-pale:#E8F6FD;
+  --white:#FFFFFF;
+  --off:#F4F7FA;
+  --gray:#8A9BB0;
+  --border:#D8E4EE;
+  --text:#1A2F45;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo svg{height:36px;width:auto;}
+.nav-links{display:flex;gap:2.5rem;align-items:center;}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:12px;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;font-family:'Space Mono',monospace;}
+.nav-links a:hover{color:var(--navy);}
+.nav-cta{padding:0.6rem 1.4rem;background:var(--navy);color:#fff;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;text-decoration:none;border-radius:3px;transition:background 0.2s;}
+.nav-cta:hover{background:var(--cyan);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8rem 4rem 4rem;background:linear-gradient(160deg,#F0F7FF 0%,#FFFFFF 50%,#EBF5FB 100%);}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:48px 48px;opacity:0.35;}
+.hero-bg-glow{position:absolute;top:-20%;right:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(41,171,226,0.12) 0%,transparent 70%);pointer-events:none;}
+.hero-bg-glow2{position:absolute;bottom:-10%;left:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(12,35,64,0.06) 0%,transparent 70%);pointer-events:none;}
+.hero-circuit{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;opacity:0.4;}
+.hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.hero-text{animation:fadeUp 0.9s ease both;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(41,171,226,0.1);border:1px solid rgba(41,171,226,0.3);border-radius:100px;padding:0.4rem 1rem;font-size:10px;font-weight:500;letter-spacing:0.12em;color:var(--cyan);text-transform:uppercase;margin-bottom:1.5rem;font-family:'Space Mono',monospace;}
+.hero-eyebrow-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+h1{font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.05;color:var(--navy);margin-bottom:0.5rem;}
+h1 .accent{color:var(--cyan);}
+.hero-sub{font-size:1rem;color:var(--gray);line-height:1.9;margin-bottom:2rem;font-weight:300;max-width:480px;}
+.hero-sub strong{color:var(--navy);font-weight:500;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{padding:0.85rem 2rem;background:var(--navy);color:#fff;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;text-decoration:none;border-radius:3px;transition:all 0.2s;border:none;cursor:pointer;}
+.btn-primary:hover{background:var(--cyan);transform:translateY(-1px);}
+.btn-outline{padding:0.85rem 2rem;background:transparent;color:var(--navy);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;text-decoration:none;border-radius:3px;border:1.5px solid var(--navy);transition:all 0.2s;cursor:pointer;}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);}
+.hero-visual{animation:fadeUp 0.9s 0.2s ease both;opacity:0;display:flex;justify-content:center;align-items:center;}
+.hero-visual svg{width:min(420px,90%);filter:drop-shadow(0 20px 60px rgba(41,171,226,0.2));}
+
+/* TRUST BAR */
+.trust-bar{background:var(--navy);padding:1.5rem 4rem;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.6);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;font-family:'Space Mono',monospace;}
+.trust-item-dot{width:5px;height:5px;background:var(--cyan);border-radius:50%;}
+
+/* SECTIONS */
+section{padding:7rem 4rem;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-label{font-family:'Space Mono',monospace;font-size:10px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:0.75rem;}
+.section-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3rem);color:var(--navy);line-height:1.1;margin-bottom:1.5rem;}
+.section-title .accent{color:var(--cyan);}
+.section-body{color:var(--gray);line-height:1.9;font-size:1rem;font-weight:300;max-width:640px;}
+.section-body strong{color:var(--text);font-weight:500;}
+
+/* MANTRA */
+#mantra{background:var(--navy);padding:6rem 4rem;position:relative;overflow:hidden;}
+#mantra::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(41,171,226,0.15) 0%,transparent 70%);pointer-events:none;}
+.mantra-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;}
+.mantra-quote{font-family:'Outfit',sans-serif;font-weight:300;font-size:clamp(1.6rem,3.5vw,2.4rem);color:#fff;line-height:1.5;margin-bottom:2rem;}
+.mantra-quote em{color:var(--cyan);font-style:normal;font-weight:500;}
+.mantra-line{width:60px;height:2px;background:var(--cyan);margin:0 auto 2rem;}
+.mantra-body{color:rgba(255,255,255,0.55);font-size:1rem;line-height:1.9;font-weight:300;max-width:680px;margin:0 auto;}
+.mantra-body strong{color:rgba(255,255,255,0.85);font-weight:500;}
+
+/* HOW IT WORKS */
+#how{background:var(--off);}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);margin-top:4rem;border:1px solid var(--border);}
+.step{background:var(--white);padding:2rem 1.5rem;position:relative;transition:background 0.2s;}
+.step:hover{background:#F0F7FF;}
+.step-num{font-family:'Space Mono',monospace;font-weight:700;font-size:2rem;color:var(--border);line-height:1;margin-bottom:1rem;transition:color 0.2s;}
+.step:hover .step-num{color:rgba(41,171,226,0.25);}
+.step-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.9rem;color:var(--navy);margin-bottom:0.6rem;}
+.step-desc{font-size:0.8rem;color:var(--gray);line-height:1.7;font-weight:300;}
+
+/* SERVICES */
+#services{background:var(--white);}
+.services-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4rem;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);}
+.service-card{padding:2rem;position:relative;overflow:hidden;transition:all 0.25s;background:var(--white);border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.service-card:nth-child(3n){border-right:none;}
+.service-card:nth-child(4),.service-card:nth-child(5),.service-card:nth-child(6){border-bottom:none;}
+.service-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--navy),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.service-card:hover{background:#F8FBFE;}
+.service-card:hover::after{transform:scaleX(1);}
+.service-icon{width:40px;height:40px;border-radius:6px;background:var(--cyan-pale);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;}
+.service-icon svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.service-name{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.95rem;color:var(--navy);margin-bottom:0.5rem;}
+.service-desc{font-size:0.82rem;color:var(--gray);line-height:1.7;font-weight:300;}
+
+/* WHO WE SERVE */
+#who{background:var(--off);}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem;}
+.who-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2.5rem 2rem;text-align:center;transition:all 0.25s;position:relative;overflow:hidden;}
+.who-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--cyan));transform:scaleX(0);transform-origin:center;transition:transform 0.3s;}
+.who-card:hover{border-color:var(--cyan);box-shadow:0 12px 30px rgba(41,171,226,0.1);transform:translateY(-3px);}
+.who-card:hover::before{transform:scaleX(1);}
+.who-icon-wrap{width:72px;height:72px;margin:0 auto 1.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;}
+.who-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:1rem;color:var(--navy);margin-bottom:0.6rem;}
+.who-desc{font-size:0.85rem;color:var(--gray);line-height:1.7;font-weight:300;}
+
+/* OUTCOMES */
+#outcomes{background:var(--white);position:relative;overflow:hidden;}
+.outcomes-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.outcomes-diagram{display:flex;justify-content:center;}
+.outcomes-diagram svg{width:min(380px,100%);}
+.outcomes-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem;}
+.outcome-item{display:flex;gap:1rem;align-items:flex-start;}
+.outcome-dot{width:8px;height:8px;background:var(--cyan);border-radius:50%;margin-top:7px;flex-shrink:0;}
+.outcome-text h4{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.95rem;color:var(--navy);margin-bottom:0.25rem;}
+.outcome-text p{font-size:0.875rem;color:var(--gray);line-height:1.6;font-weight:300;}
+
+/* CONTACT */
+#contact{background:var(--navy);position:relative;overflow:hidden;padding:7rem 4rem;}
+#contact::before{content:'';position:absolute;top:-30%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(41,171,226,0.12) 0%,transparent 70%);}
+.contact-inner{max-width:720px;margin:0 auto;text-align:center;position:relative;}
+.contact-inner .section-title{color:#fff;}
+.contact-inner .section-body{color:rgba(255,255,255,0.55);margin:0 auto 3rem;}
+.contact-form{display:flex;flex-direction:column;gap:1rem;text-align:left;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-field{display:flex;flex-direction:column;gap:0.4rem;}
+.form-field label{font-size:10px;letter-spacing:0.15em;color:rgba(255,255,255,0.4);text-transform:uppercase;font-family:'Space Mono',monospace;}
+.form-field input,.form-field textarea,.form-field select{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:0.85rem 1rem;font-family:'Outfit',sans-serif;font-size:0.9rem;outline:none;border-radius:3px;transition:border-color 0.2s;}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:rgba(41,171,226,0.6);}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,0.2);}
+.form-field textarea{resize:none;height:130px;}
+.form-field select option{background:#0C2340;}
+
+/* FOOTER */
+footer{background:#080F1E;padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,0.06);}
+.footer-left{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:0.05em;}
+.footer-right{font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:0.05em;font-family:'Space Mono',monospace;}
+.footer-right a{color:rgba(41,171,226,0.6);text-decoration:none;}
+.footer-right a:hover{color:var(--cyan);}
+.footer-jl{font-size:10px;color:rgba(255,255,255,0.15);letter-spacing:0.08em;margin-top:0.3rem;font-family:'Space Mono',monospace;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 130 40" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="7" fill="none" stroke="#29ABE2" stroke-width="1.2"/>
+      <circle cx="20" cy="20" r="3.5" fill="#29ABE2" opacity="0.8"/>
+      <line x1="20" y1="13" x2="20" y2="7" stroke="#29ABE2" stroke-width="1.2"/>
+      <line x1="26" y1="24" x2="31" y2="29" stroke="#29ABE2" stroke-width="1.2"/>
+      <line x1="14" y1="24" x2="9" y2="29" stroke="#29ABE2" stroke-width="1.2"/>
+      <line x1="26" y1="16" x2="31" y2="11" stroke="#29ABE2" stroke-width="1.2"/>
+      <circle cx="20" cy="5.5" r="2.5" fill="#29ABE2"/>
+      <circle cx="33" cy="31" r="2.5" fill="#29ABE2"/>
+      <circle cx="7" cy="31" r="2.5" fill="#29ABE2"/>
+      <circle cx="33" cy="9" r="2.5" fill="#29ABE2"/>
+      <text x="42" y="15" font-family="Outfit,sans-serif" font-weight="700" font-size="10" fill="#0C2340" letter-spacing="1">OUTCOME</text>
+      <text x="42" y="27" font-family="Outfit,sans-serif" font-weight="700" font-size="10" fill="#0C2340" letter-spacing="1">BUILDER</text>
+      <text x="100" y="29" font-family="Outfit,sans-serif" font-weight="800" font-size="18" fill="#29ABE2">AI</text>
+    </svg>
+  </div>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#services">Services</a>
+    <a href="#who">Who We Serve</a>
+    <a href="#outcomes">Our Approach</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow2"></div>
+  <svg class="hero-circuit" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <path d="M0 200 H200 V350 H400" fill="none" stroke="#29ABE2" stroke-width="0.8" opacity="0.15"/>
+    <path d="M1200 150 H950 V300 H750" fill="none" stroke="#0C2340" stroke-width="0.8" opacity="0.1"/>
+    <path d="M100 700 V500 H350 V350" fill="none" stroke="#29ABE2" stroke-width="0.8" opacity="0.1"/>
+    <circle cx="200" cy="200" r="3" fill="#29ABE2" opacity="0.2"/>
+    <circle cx="400" cy="350" r="3" fill="#29ABE2" opacity="0.2"/>
+    <circle cx="950" cy="150" r="3" fill="#0C2340" opacity="0.15"/>
+    <circle cx="350" cy="500" r="3" fill="#29ABE2" opacity="0.15"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        System Technology Solutions
+      </div>
+      <h1>We Build Tech<br/>Around Your<br/><span class="accent">Outcomes.</span></h1>
+      <p class="hero-sub">Most technology companies build tools and hand them to you. We do the opposite — we start with <strong>what you need to achieve</strong>, then design and build the exact technology to get you there.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Start With Your Outcomes</a>
+        <a href="#how" class="btn-outline">See How It Works</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#29ABE2" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#29ABE2" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="coreGrad" cx="30%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#5BC4F0"/>
+            <stop offset="100%" stop-color="#0C2340"/>
+          </radialGradient>
+          <filter id="nodeGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="210" cy="210" r="180" fill="url(#heroGlow)"/>
+        <circle cx="210" cy="210" r="140" fill="none" stroke="#29ABE2" stroke-width="0.5" stroke-dasharray="4 8" opacity="0.3"/>
+        <circle cx="210" cy="210" r="100" fill="none" stroke="#0C2340" stroke-width="0.5" stroke-dasharray="4 8" opacity="0.2"/>
+        <line x1="210" y1="210" x2="210" y2="70" stroke="#29ABE2" stroke-width="1" opacity="0.4"/>
+        <line x1="210" y1="210" x2="329" y2="140" stroke="#29ABE2" stroke-width="1" opacity="0.4"/>
+        <line x1="210" y1="210" x2="329" y2="280" stroke="#29ABE2" stroke-width="1" opacity="0.4"/>
+        <line x1="210" y1="210" x2="210" y2="350" stroke="#29ABE2" stroke-width="1" opacity="0.4"/>
+        <line x1="210" y1="210" x2="91" y2="280" stroke="#29ABE2" stroke-width="1" opacity="0.4"/>
+        <line x1="210" y1="210" x2="91" y2="140" stroke="#29ABE2" stroke-width="1" opacity="0.4"/>
+        <!-- Nodes -->
+        <circle cx="210" cy="70" r="28" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1.5"/>
+        <text x="210" y="65" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">AI</text>
+        <text x="210" y="75" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Solutions</text>
+        <circle cx="329" cy="140" r="28" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1.5"/>
+        <text x="329" y="135" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">CRM &amp;</text>
+        <text x="329" y="145" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Systems</text>
+        <circle cx="329" cy="280" r="28" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1.5"/>
+        <text x="329" y="275" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Web</text>
+        <text x="329" y="285" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Platforms</text>
+        <circle cx="210" cy="350" r="28" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1.5"/>
+        <text x="210" y="345" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Customer</text>
+        <text x="210" y="355" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Service</text>
+        <circle cx="91" cy="280" r="28" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1.5"/>
+        <text x="91" y="275" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Marketing</text>
+        <text x="91" y="285" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Systems</text>
+        <circle cx="91" cy="140" r="28" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1.5"/>
+        <text x="91" y="135" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Business</text>
+        <text x="91" y="145" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#0C2340" font-weight="600">Automation</text>
+        <!-- Center -->
+        <circle cx="210" cy="210" r="48" fill="url(#coreGrad)" filter="url(#nodeGlow)"/>
+        <circle cx="210" cy="210" r="38" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <line x1="192" y1="198" x2="210" y2="210" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/>
+        <line x1="228" y1="198" x2="210" y2="210" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/>
+        <line x1="210" y1="192" x2="210" y2="210" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/>
+        <line x1="210" y1="228" x2="210" y2="210" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/>
+        <line x1="196" y1="224" x2="210" y2="210" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+        <line x1="224" y1="224" x2="210" y2="210" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+        <circle cx="192" cy="198" r="2.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="228" cy="198" r="2.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="210" cy="192" r="2.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="210" cy="228" r="2.5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="196" cy="224" r="2" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="224" cy="224" r="2" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="210" cy="210" r="5" fill="#fff" opacity="0.9"/>
+        <text x="210" y="272" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#29ABE2" letter-spacing="1" font-weight="500">YOUR OUTCOMES</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-item-dot"></span>AI Implementation</div>
+  <div class="trust-item"><span class="trust-item-dot"></span>CRM &amp; Business Systems</div>
+  <div class="trust-item"><span class="trust-item-dot"></span>Marketing Automation</div>
+  <div class="trust-item"><span class="trust-item-dot"></span>Customer Service Tech</div>
+  <div class="trust-item"><span class="trust-item-dot"></span>Web Development</div>
+  <div class="trust-item"><span class="trust-item-dot"></span>Outcome-First Design</div>
+</div>
+
+<!-- MANTRA -->
+<section id="mantra">
+  <div class="mantra-inner">
+    <p style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.5rem;">Our Philosophy</p>
+    <div class="mantra-quote">"We don't start with technology.<br/>We start with <em>what you need to achieve</em> —<br/>then we build backward."</div>
+    <div class="mantra-line"></div>
+    <p class="mantra-body">Most technology companies lead with products, platforms, and features. We lead with <strong>outcomes</strong>. Before we write a single line of code or configure a single system, we deeply understand what success looks like for you — your goals, your people, your constraints. Then and only then do we design and build the exact technology stack to deliver those outcomes.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <p class="section-label">The Process</p>
+    <h2 class="section-title">How We Work</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discover Your Outcomes</div>
+        <div class="step-desc">We sit with you — not with a product sheet. We learn what success looks like, what's blocking you, and what your people need to accomplish.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Map the Gap</div>
+        <div class="step-desc">We audit your current technology and workflows to identify exactly where the distance between today and your desired outcomes lives.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Design the Stack</div>
+        <div class="step-desc">Working backward from your outcomes, we design the precise technology architecture — AI, CRM, web, automation — needed to close the gap.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Build &amp; Implement</div>
+        <div class="step-desc">We build, configure, integrate, and deploy. Every component is purpose-built for your specific outcomes — not adapted from a generic template.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-title">Measure &amp; Evolve</div>
+        <div class="step-desc">We stay with you. We measure outcomes against goals, refine what's working, and evolve the technology as your needs grow.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <p class="section-label">What We Build</p>
+        <h2 class="section-title">Technology<br/><span class="accent">Solutions</span></h2>
+      </div>
+      <p class="section-body">Every solution we deliver is custom-designed around your specific outcomes. Here are the domains where we build.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <div class="service-name">AI Solutions &amp; Assistants</div>
+        <div class="service-desc">Custom AI assistants, chatbots, workflow automation, and intelligent decision-support systems built for your specific use case — not off-the-shelf.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+        <div class="service-name">CRM &amp; Business Systems</div>
+        <div class="service-desc">CRM implementation, configuration, and integration. Sales pipelines, customer data platforms, and business operations systems designed around how you actually work.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="service-name">Marketing Systems</div>
+        <div class="service-desc">Marketing automation, email platforms, lead nurturing, analytics, and campaign infrastructure — all connected and measured against revenue outcomes.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="service-name">Customer Service Technology</div>
+        <div class="service-desc">AI-powered support systems, ticketing platforms, knowledge bases, and live chat solutions that reduce friction and increase customer satisfaction.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="service-name">Web Platforms &amp; Pages</div>
+        <div class="service-desc">High-performance websites, landing pages, and web applications. Designed for conversion, built for scale, connected to your broader technology stack.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div class="service-name">Technology Strategy</div>
+        <div class="service-desc">Not sure where to start? We'll audit your current tech, map your goals, and deliver a clear roadmap for building the stack your outcomes require.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section id="who">
+  <div class="section-inner">
+    <p class="section-label">Who We Serve</p>
+    <h2 class="section-title">Built for<br/><span class="accent">Builders.</span></h2>
+    <p class="section-body">Whether you're an individual building a personal brand, an organization scaling its impact, or a growing business that needs real technology — we meet you where you are.</p>
+    <div class="who-grid">
+
+      <!-- Individuals -->
+      <div class="who-card">
+        <div class="who-icon-wrap">
+          <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="34" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1"/>
+            <!-- Person silhouette + rocket -->
+            <circle cx="36" cy="24" r="8" fill="#29ABE2" opacity="0.9"/>
+            <path d="M22 50c0-7.7 6.3-14 14-14s14 6.3 14 14" fill="#0C2340" opacity="0.15"/>
+            <!-- Rocket -->
+            <path d="M44 28 C44 20 50 16 50 16 C50 16 50 22 46 26 L44 28Z" fill="#29ABE2" opacity="0.7"/>
+            <circle cx="47" cy="20" r="1.5" fill="#fff" opacity="0.8"/>
+            <path d="M44 28 L42 32 L46 30Z" fill="#0C2340" opacity="0.4"/>
+            <!-- Circuit lines -->
+            <line x1="10" y1="36" x2="18" y2="36" stroke="#29ABE2" stroke-width="0.8" opacity="0.4"/>
+            <line x1="14" y1="32" x2="14" y2="40" stroke="#29ABE2" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="10" cy="36" r="1.5" fill="#29ABE2" opacity="0.4"/>
+            <line x1="54" y1="36" x2="62" y2="36" stroke="#29ABE2" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="62" cy="36" r="1.5" fill="#29ABE2" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="who-title">Individuals &amp; Entrepreneurs</div>
+        <div class="who-desc">Coaches, consultants, creators, and solo operators who need professional technology without enterprise complexity or cost.</div>
+      </div>
+
+      <!-- Organizations -->
+      <div class="who-card">
+        <div class="who-icon-wrap">
+          <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="34" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1"/>
+            <!-- Network of people -->
+            <circle cx="36" cy="20" r="6" fill="#29ABE2" opacity="0.9"/>
+            <circle cx="20" cy="44" r="6" fill="#0C2340" opacity="0.6"/>
+            <circle cx="52" cy="44" r="6" fill="#0C2340" opacity="0.6"/>
+            <!-- Connecting lines -->
+            <line x1="36" y1="26" x2="23" y2="40" stroke="#29ABE2" stroke-width="1.2" opacity="0.6"/>
+            <line x1="36" y1="26" x2="49" y2="40" stroke="#29ABE2" stroke-width="1.2" opacity="0.6"/>
+            <line x1="26" y1="44" x2="46" y2="44" stroke="#29ABE2" stroke-width="1.2" opacity="0.4" stroke-dasharray="3 2"/>
+            <!-- Data pulse dots -->
+            <circle cx="29" cy="33" r="2" fill="#29ABE2" opacity="0.7"/>
+            <circle cx="43" cy="33" r="2" fill="#29ABE2" opacity="0.7"/>
+            <circle cx="36" cy="44" r="2" fill="#29ABE2" opacity="0.5"/>
+            <!-- Outer circuit -->
+            <path d="M36 8 L36 14" stroke="#29ABE2" stroke-width="0.8" opacity="0.3"/>
+            <path d="M64 36 L58 36" stroke="#29ABE2" stroke-width="0.8" opacity="0.3"/>
+            <path d="M8 36 L14 36" stroke="#29ABE2" stroke-width="0.8" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="who-title">Organizations &amp; Nonprofits</div>
+        <div class="who-desc">Associations, nonprofits, and community organizations that need technology to amplify their mission and serve their people better.</div>
+      </div>
+
+      <!-- SMBs -->
+      <div class="who-card">
+        <div class="who-icon-wrap">
+          <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="34" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1"/>
+            <!-- Growth chart bars -->
+            <rect x="14" y="44" width="8" height="12" rx="1" fill="#0C2340" opacity="0.25"/>
+            <rect x="25" y="36" width="8" height="20" rx="1" fill="#0C2340" opacity="0.4"/>
+            <rect x="36" y="28" width="8" height="28" rx="1" fill="#29ABE2" opacity="0.6"/>
+            <rect x="47" y="18" width="8" height="38" rx="1" fill="#29ABE2" opacity="0.9"/>
+            <!-- Trend arrow -->
+            <polyline points="14,48 25,40 36,30 47,20" fill="none" stroke="#29ABE2" stroke-width="1.5" opacity="0.8"/>
+            <polygon points="47,20 54,18 50,25" fill="#29ABE2" opacity="0.8"/>
+            <!-- Circuit node top-left -->
+            <circle cx="14" cy="16" r="3" fill="#29ABE2" opacity="0.3"/>
+            <line x1="14" y1="19" x2="14" y2="44" stroke="#29ABE2" stroke-width="0.5" opacity="0.2"/>
+            <!-- Stars/sparkles -->
+            <circle cx="58" cy="14" r="2" fill="#29ABE2" opacity="0.5"/>
+            <line x1="58" y1="10" x2="58" y2="18" stroke="#29ABE2" stroke-width="0.8" opacity="0.4"/>
+            <line x1="54" y1="14" x2="62" y2="14" stroke="#29ABE2" stroke-width="0.8" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="who-title">Small &amp; Mid-Size Businesses</div>
+        <div class="who-desc">Growing companies ready to graduate from spreadsheets and disconnected tools to an integrated, outcome-driven technology stack.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES FRAMEWORK -->
+<section id="outcomes">
+  <div class="section-inner">
+    <div class="outcomes-inner">
+      <div>
+        <p class="section-label">Our Approach</p>
+        <h2 class="section-title">Outcome-First.<br/><span class="accent">Always.</span></h2>
+        <p class="section-body">The Outcome Builder AI framework is simple: define the destination first, then chart the path. Every technology decision flows from a single question — does this get you closer to your outcome?</p>
+        <div class="outcomes-list">
+          <div class="outcome-item">
+            <div class="outcome-dot"></div>
+            <div class="outcome-text">
+              <h4>Start with the end state</h4>
+              <p>We define exactly what success looks like in measurable, specific terms before any technology is selected or built.</p>
+            </div>
+          </div>
+          <div class="outcome-item">
+            <div class="outcome-dot"></div>
+            <div class="outcome-text">
+              <h4>Work backward through the stack</h4>
+              <p>Each layer of technology is selected because it directly enables the layer above it — nothing is added without a clear outcome it serves.</p>
+            </div>
+          </div>
+          <div class="outcome-item">
+            <div class="outcome-dot"></div>
+            <div class="outcome-text">
+              <h4>Measure what matters</h4>
+              <p>We build measurement into every system from day one so you always know whether your technology is delivering its intended outcomes.</p>
+            </div>
+          </div>
+          <div class="outcome-item">
+            <div class="outcome-dot"></div>
+            <div class="outcome-text">
+              <h4>Evolve as you grow</h4>
+              <p>Your outcomes will change. Your technology should keep pace. We build systems designed to evolve alongside your goals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outcome pyramid diagram -->
+      <div class="outcomes-diagram">
+        <svg viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg">
+          <text x="190" y="22" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#8A9BB0" letter-spacing="2">WORKING BACKWARD FROM</text>
+          <rect x="115" y="35" width="150" height="52" rx="3" fill="#0C2340"/>
+          <text x="190" y="57" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#fff" font-weight="600">YOUR OUTCOMES</text>
+          <text x="190" y="72" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="rgba(255,255,255,0.5)">The destination defined</text>
+          <line x1="190" y1="87" x2="190" y2="103" stroke="#29ABE2" stroke-width="1" stroke-dasharray="3 3"/>
+          <polygon points="185,103 195,103 190,110" fill="#29ABE2"/>
+          <rect x="85" y="115" width="210" height="52" rx="3" fill="#1A3A5C"/>
+          <text x="190" y="137" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#fff" font-weight="600">TECHNOLOGY STRATEGY</text>
+          <text x="190" y="152" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="rgba(255,255,255,0.5)">The roadmap designed</text>
+          <line x1="190" y1="167" x2="190" y2="183" stroke="#29ABE2" stroke-width="1" stroke-dasharray="3 3"/>
+          <polygon points="185,183 195,183 190,190" fill="#29ABE2"/>
+          <rect x="55" y="195" width="270" height="52" rx="3" fill="#29ABE2"/>
+          <text x="190" y="217" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#fff" font-weight="600">BUILD &amp; IMPLEMENT</text>
+          <text x="190" y="232" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="rgba(255,255,255,0.75)">AI · CRM · Web · Marketing · Service</text>
+          <line x1="190" y1="247" x2="190" y2="263" stroke="#29ABE2" stroke-width="1" stroke-dasharray="3 3"/>
+          <polygon points="185,263 195,263 190,270" fill="#29ABE2"/>
+          <rect x="25" y="275" width="330" height="52" rx="3" fill="#EBF5FB" stroke="#29ABE2" stroke-width="1"/>
+          <text x="190" y="297" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#0C2340" font-weight="600">MEASURE &amp; EVOLVE</text>
+          <text x="190" y="312" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="#8A9BB0">Continuous alignment to outcomes</text>
+          <text x="190" y="358" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#C8D8E8" letter-spacing="1">outcomebuilder.ai</text>
+          <text x="10" y="200" text-anchor="middle" font-family="Space Mono,monospace" font-size="7" fill="#D8E4EE" transform="rotate(-90,10,200)">OUTCOME BUILDER AI FRAMEWORK</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label" style="color:var(--cyan);">Let's Talk</p>
+    <h2 class="section-title">Start With<br/>Your Outcomes</h2>
+    <p class="section-body">Tell us what you're trying to achieve. We'll take it from there.</p>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name"/>
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name"/>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" placeholder="you@company.com"/>
+      </div>
+      <div class="form-field">
+        <label>Organization</label>
+        <input type="text" placeholder="Company or organization name"/>
+      </div>
+      <div class="form-field">
+        <label>I am a...</label>
+        <select>
+          <option value="">Select who you are</option>
+          <option>Individual / Entrepreneur</option>
+          <option>Nonprofit / Organization</option>
+          <option>Small Business (1–50 employees)</option>
+          <option>Mid-Size Business (51–500 employees)</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>What outcome are you trying to achieve?</label>
+        <textarea placeholder="Describe what success looks like for you. What do you need technology to help you accomplish?"></textarea>
+      </div>
+      <div>
+        <button class="btn-primary" style="width:100%;padding:1rem;font-size:11px;border-radius:3px;">Send My Outcomes →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-left">© 2026 Outcome Builder AI &nbsp;·&nbsp; outcomebuilder.ai</div>
+    <div class="footer-jl">A Josephson Labs Company &nbsp;·&nbsp; josephsonlabs.co</div>
+  </div>
+  <div class="footer-right">
+    <a href="#how">How It Works</a> &nbsp;·&nbsp;
+    <a href="#services">Services</a> &nbsp;·&nbsp;
+    <a href="#who">Who We Serve</a> &nbsp;·&nbsp;
+    <a href="#contact">Get Started</a>
+  </div>
+</footer>
+
+</body>
+</html>
